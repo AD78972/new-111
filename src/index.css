@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg-dark: #020406;
+  --color-bg-card: #06090f;
+  --color-accent: #00A3FF;
+  --color-accent-hover: #0088CC;
+  --color-text-muted: #8E9BAE;
+}
+
+body {
+  background-color: var(--color-bg-dark);
+  color: white;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+.glass-nav {
+  background: rgba(2, 4, 6, 0.4);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.hero-gradient {
+  background: linear-gradient(to bottom, rgba(2, 4, 6, 0.3) 0%, rgba(2, 4, 6, 0.8) 60%, rgba(2, 4, 6, 1) 100%);
+}
+
+.card-gradient {
+  background: linear-gradient(145deg, rgba(6, 9, 15, 0.8) 0%, rgba(2, 4, 6, 0.9) 100%);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 163, 255, 0.08);
+  box-shadow: inset 0 0 20px rgba(0, 163, 255, 0.02);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-gradient:hover {
+  border-color: rgba(0, 163, 255, 0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 40px rgba(0, 163, 255, 0.12), inset 0 0 20px rgba(0, 163, 255, 0.05);
+}
+
+.divider-line {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+@keyframes slow-pan-zoom {
+  0% { transform: scale(1) translate(0, 0); }
+  50% { transform: scale(1.05) translate(-1%, 1%); }
+  100% { transform: scale(1.1) translate(1%, -1%); }
+}
+
+.animate-slow-pan-zoom {
+  animation: slow-pan-zoom 25s ease-in-out infinite alternate;
+}
